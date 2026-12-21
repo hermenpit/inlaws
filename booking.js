@@ -18,8 +18,8 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch(form.action, {
       method: "POST",
-      headers: { Accept: "application/json" },
-      body: new FormData(form),
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
       signal: AbortSignal.timeout(15000),
     });
     const result = await response.json();
